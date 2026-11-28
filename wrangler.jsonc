@@ -1,0 +1,22 @@
+// kailashom.com on Cloudflare Workers (moved off Vercel 2026-11-28).
+// Build first with the VITE_FIREBASE_* values in the environment
+// (`npm run build`), then `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kailashom",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    // The Worker adds the security headers to every response, so it runs first.
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "kailashom.com", "custom_domain": true },
+    { "pattern": "www.kailashom.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

@@ -25,3 +25,5 @@ dist-ssr
 .env
 .vercel
 kailashom-e0493-firebase-adminsdk-fbsvc-4b8b2ba685.json
+.wrangler
+.vercel
